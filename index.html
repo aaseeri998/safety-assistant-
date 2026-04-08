@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f2e25">
+<title>المساعد الذكي لمفتش السلامة في المشاعر المقدسة</title>
+<style>
+:root{
+  --bg:#0f2e25; --bg2:#173a30; --card:#ffffff; --text:#15221c;
+  --gold:#c8a45b; --gold2:#ebd8ac; --line:#e6ece7; --chip:#eef4f0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;font-family:Tahoma,Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg),var(--bg2));
+  color:#fff; min-height:100vh;
+}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.hero{
+  background:linear-gradient(135deg, rgba(200,164,91,.22), rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:22px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.18);
+  margin-bottom:14px;
+}
+h1{margin:0 0 8px;color:var(--gold2);font-size:28px;line-height:1.5}
+.hero p{margin:0;line-height:1.9;font-size:14px;color:#eef5ef}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tab{
+  border:none;background:rgba(255,255,255,.08);color:#fff;padding:13px 12px;
+  border-radius:16px;font-weight:700;font-size:15px;cursor:pointer
+}
+.tab.active{background:var(--gold);color:#142018}
+.panel{display:none}.panel.active{display:block}
+.box{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);
+  border-radius:22px;padding:14px;margin-bottom:12px
+}
+.input{
+  width:100%;border:none;outline:none;border-radius:16px;padding:16px;
+  font-size:18px;background:#fff;color:#122019
+}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{
+  border:none;border-radius:999px;padding:11px 14px;font-size:13px;font-weight:700;
+  background:rgba(255,255,255,.10);color:#fff;cursor:pointer
+}
+.btn.gold{background:var(--gold);color:#152019}
+.meta{color:#deebe1;font-size:14px;margin:8px 2px 12px}
+.results{display:grid;gap:10px}
+.card{
+  background:var(--card);color:var(--text);border-radius:18px;padding:14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.12);border:1px solid var(--line)
+}
+.sec{color:#284538;font-weight:800;font-size:14px;margin-bottom:8px}
+.txt{line-height:1.95;font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{
+  background:var(--chip);color:#294437;border:1px solid #dde7df;border-radius:999px;
+  padding:6px 10px;font-size:12px;font-weight:700
+}
+.guideCard{
+  background:#fff;color:#15221c;border-radius:22px;padding:14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.12);border:1px solid var(--line)
+}
+.notice{
+  background:#f6f2e7;color:#5c4a23;border:1px solid #ead8ab;border-radius:16px;
+  padding:12px 14px;line-height:1.8;margin-bottom:12px;font-size:14px
+}
+details{background:#f5f8f6;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px;font-weight:800;color:#1f3a2f;background:#fbfcfb}
+summary::-webkit-details-marker{display:none}
+.sectionBody{padding:0 12px 12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.itemText{line-height:1.9;font-size:15px}
+.footer{text-align:center;color:#dce8de;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>المساعد الذكي لمفتش السلامة في المشاعر المقدسة</h1>
+    <p>نسخة جوال مبسطة ومستقلة. فيها بحث سريع، ووضع مختصر للمفتش، ودليل مفهرس داخل نفس الصفحة.</p>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="search">البحث الذكي</button>
+    <button class="tab" data-tab="guide">الدليل المفهرس</button>
+  </div>
+
+  <section class="panel active" id="search">
+    <div class="box">
+      <input class="input" id="q" placeholder="اكتب كلمة مثل: طفاية، كيروسين، مخارج، مطبخ مؤقت، عرفة">
+      <div class="row">
+        <button class="btn gold" id="searchBtn">بحث</button>
+        <button class="btn" id="modeBtn">وضع المفتش: مختصر</button>
+        <button class="btn" id="clearBtn">مسح</button>
+        <button class="btn" id="showAllBtn">عرض جميع البنود</button>
+      </div>
+      <div class="row">
+        <button class="btn" data-word="طفايات">طفايات</button>
+        <button class="btn" data-word="كيروسين">كيروسين</button>
+        <button class="btn" data-word="مخارج">مخارج</button>
+        <button class="btn" data-word="مطبخ مؤقت">مطبخ مؤقت</button>
+        <button class="btn" data-word="عرفة">عرفة</button>
+        <button class="btn" data-word="مزدلفة">مزدلفة</button>
+        <button class="btn" data-word="911">911</button>
+      </div>
+    </div>
+    <div class="meta" id="meta"></div>
+    <div class="results" id="results"></div>
+  </section>
+
+  <section class="panel" id="guide">
+    <div class="guideCard">
+      <div class="notice">هذه نسخة جاهزة للنشر. اضغط على أي قسم لعرض بنوده داخل الصفحة.</div>
+      <div id="guideSections"></div>
+    </div>
+  </section>
+
+  <div class="footer">نسخة مستقلة • ملف واحد • تعمل محلياً أو عبر GitHub Pages</div>
+</div>
+
+<script>
+const records = [
+  {"section":"الأحكام والمتطلبات العامة","page":6,"item":"1","text":"يجب أن تمتثل جميع المباني والإنشاءات الواقعة داخل المشاعر المقدسة لمتطلبات الوقاية والحماية من الحريق الواردة في الكود السعودي للحماية من الحريق (SBC 801).","keywords":["حريق","SBC801","مبان","منشآت"]},
+  {"section":"الأحكام والمتطلبات العامة","page":6,"item":"3","text":"يمنع استخدام أو حيازة الغاز البترولي المسال (LPG) في منطقة المشاعر المقدسة خلال موسم الحج.","keywords":["غاز","LPG"]},
+  {"section":"أنظمة الوقاية والحماية من الحريق وسبل الهروب","page":8,"item":"2","text":"يجب توفير طفايات حريق يدوية من نوع البودرة الجافة سعة 6 كجم في كافة المواقع بمخيمات المشاعر المقدسة.","keywords":["طفايات","حريق","بودرة جافة"]},
+  {"section":"أنظمة الوقاية والحماية من الحريق وسبل الهروب","page":8,"item":"5","text":"يمنع إغلاق أبواب مخارج الطوارئ بالسلاسل أو الأقفال أو الأربطة المعدنية.","keywords":["مخارج","طوارئ","أبواب"]},
+  {"section":"السلامة الكهربائية","page":9,"item":"3","text":"يمنع تمديد أسلاك التوصيلات الكهربائية تحت الفرش أو على أرضية الممرات.","keywords":["كهرباء","أسلاك","تمديد"]},
+  {"section":"مشروع إسكان الحجاج بمنى ومزدلفة - المطابخ","page":12,"item":"4","text":"يمنع استخدام أي وقود آخر غير الكيروسين للطبخ في مطابخ المشروع.","keywords":["كيروسين","مطبخ","وقود"]},
+  {"section":"مشروع إسكان الحجاج بمنى ومزدلفة - المطابخ","page":12,"item":"5","text":"يجب التأكد بشكل يومي من عدم وجود تسربات في تمديدات الكيروسين ومواقد الطبخ قبل استخدامها.","keywords":["كيروسين","تسرب","مواقد"]},
+  {"section":"مواقع مبيت الحجاج بمزدلفة - الوقاية والحماية","page":23,"item":"3","text":"يمنع الطبخ بالموقع ويكتفى بالوجبات المجهزة مسبقاً.","keywords":["مزدلفة","طبخ","وجبات"]},
+  {"section":"مخيمات إسكان الحجاج بعرفة - المطابخ المؤقتة","page":31,"item":"8","text":"يجب إبقاء فتحات التهوية ومراوح شفط الدخان مفتوحة خلال عمليات الطبخ.","keywords":["عرفة","مطبخ مؤقت","تهوية","شفط"]},
+  {"section":"المختصون بأعمال السلامة - المهام عند الحريق","page":38,"item":"15/ب","text":"إبلاغ العمليات الأمنية على الرقم 911.","keywords":["911","حريق","عمليات"]},
+  {"section":"إرشادات السلامة الوقائية للحجاج داخل المخيمات","page":41,"item":"مخيمات-2","text":"الامتناع عن جلب واستخدام أي مواقد للطبخ وبالذات مواقد الغاز.","keywords":["غاز","مواقد","مخيمات"]}
+];
+
+let inspectorMode = true;
+
+function norm(s){
+  return (s || '')
+    .toLowerCase()
+    .replace(/[أإآا]/g,'ا')
+    .replace(/ى/g,'ي')
+    .replace(/ة/g,'ه')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function esc(s){
+  return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+}
+function scoreRecord(r,q){
+  const nq = norm(q);
+  if(!nq) return 1;
+  const sec = norm(r.section);
+  const txt = norm(r.text);
+  const keys = norm((r.keywords || []).join(' '));
+  let score = 0;
+  if((r.keywords || []).some(k => norm(k) === nq)) score += 12;
+  if(sec.includes(nq)) score += 8;
+  if(keys.includes(nq)) score += 6;
+  if(txt.includes(nq)) score += 4;
+  return score;
+}
+function filterRecords(q){
+  const nq = norm(q);
+  if(!nq) return records.slice(0, 25);
+  return records
+    .map(r => ({...r, _score: scoreRecord(r,q)}))
+    .filter(r => r._score > 0)
+    .sort((a,b) => b._score - a._score || a.page - b.page);
+}
+function render(list, query=''){
+  const box = document.getElementById('results');
+  const meta = document.getElementById('meta');
+  if(!query){
+    meta.textContent = 'عدد البنود المفهرسة: ' + records.length + ' • المعروض الآن: ' + list.length;
+  } else {
+    meta.textContent = list.length ? ('نتائج البحث عن: "' + query + '" • العدد: ' + list.length) : ('لا توجد نتائج مطابقة لعبارة: "' + query + '"');
+  }
+  box.innerHTML = list.map(r => {
+    let body = '';
+    if(inspectorMode){
+      body += '<div class="txt">' + esc(r.text) + '</div>';
+    } else {
+      body += '<div class="sec">' + esc(r.section) + '</div>';
+      body += '<div class="txt">' + esc(r.text) + '</div>';
+    }
+    body += '<div class="tags">';
+    body += '<span class="tag">صفحة ' + esc(r.page) + '</span>';
+    body += '<span class="tag">الفقرة ' + esc(r.item) + '</span>';
+    body += '<span class="tag">' + esc(r.section) + '</span>';
+    body += '</div>';
+    return '<article class="card">' + body + '</article>';
+  }).join('');
+}
+function runSearch(){
+  const q = document.getElementById('q').value;
+  render(filterRecords(q), q);
+}
+document.getElementById('searchBtn').addEventListener('click', runSearch);
+document.getElementById('q').addEventListener('input', runSearch);
+document.getElementById('q').addEventListener('keyup', function(e){ if(e.key === 'Enter'){ runSearch(); }});
+document.getElementById('clearBtn').addEventListener('click', function(){
+  document.getElementById('q').value = '';
+  render(records.slice(0, 25), '');
+});
+document.getElementById('showAllBtn').addEventListener('click', function(){
+  render(records, 'جميع البنود');
+});
+document.getElementById('modeBtn').addEventListener('click', function(){
+  inspectorMode = !inspectorMode;
+  this.textContent = inspectorMode ? 'وضع المفتش: مختصر' : 'وضع المفتش: تفصيلي';
+  runSearch();
+});
+document.querySelectorAll('[data-word]').forEach(btn => {
+  btn.addEventListener('click', function(){
+    document.getElementById('q').value = this.dataset.word;
+    runSearch();
+  });
+});
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+const grouped = {};
+records.forEach(r => {
+  if(!grouped[r.section]) grouped[r.section] = [];
+  grouped[r.section].push(r);
+});
+const ordered = Object.keys(grouped).sort((a,b)=>a.localeCompare(b,'ar'));
+document.getElementById('guideSections').innerHTML = ordered.map((section, idx) => {
+  const items = grouped[section];
+  const inner = items.map(r => `
+    <div class="item">
+      <div class="itemText">${esc(r.text)}</div>
+      <div class="tags">
+        <span class="tag">صفحة ${esc(r.page)}</span>
+        <span class="tag">الفقرة ${esc(r.item)}</span>
+      </div>
+    </div>
+  `).join('');
+  return `
+    <details ${idx < 2 ? 'open' : ''}>
+      <summary>${esc(section)} (${items.length})</summary>
+      <div class="sectionBody">${inner}</div>
+    </details>
+  `;
+}).join('');
+
+render(records.slice(0,25), '');
+</script>
+</body>
+</html>
